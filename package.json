@@ -1,0 +1,29 @@
+{
+  "name": "ats-check",
+  "version": "0.1.0",
+  "description": "Instant ATS resume score, keyword match, and prioritized fixes — offline and private. Shares one scoring core with the ats-checker website.",
+  "type": "module",
+  "bin": {
+    "ats-check": "bin/ats-check.js"
+  },
+  "exports": {
+    ".": "./src/score.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md"
+  ],
+  "scripts": {
+    "demo": "node bin/ats-check.js fixtures/resume.txt fixtures/job.txt",
+    "test": "node bin/ats-check.js fixtures/resume.txt fixtures/job.txt --json > /dev/null && echo ok",
+    "sync-site": "node scripts/sync-site.js",
+    "check-sync": "node scripts/sync-site.js --check"
+  },
+  "keywords": ["ats", "resume", "cv", "job-search", "ats-checker", "keyword-match", "cli"],
+  "license": "MIT",
+  "homepage": "https://hugounoclaw.github.io/ats-checker/",
+  "engines": {
+    "node": ">=18"
+  }
+}

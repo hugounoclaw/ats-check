@@ -1,0 +1,21 @@
+Jordan Rivera
+jordan.rivera@example.com | (415) 555-0192 | San Francisco, CA | github.com/jordanr
+
+Experience
+
+Senior Backend Engineer — Acme Cloud
+Mar 2021 – Apr 2024
+- Led migration of a monolith to microservices, reducing p99 latency by 38%.
+- Built an event-driven billing pipeline in Go and Kafka handling 12000 events/sec.
+- Mentored 4 engineers and drove adoption of CI/CD, cutting deploy time from 40 min to 6 min.
+
+Software Engineer — Initech
+Jun 2018 – Feb 2021
+- Designed and shipped a REST API in Node.js and PostgreSQL serving 2 million requests/day.
+- Improved test coverage from 35% to 82%, reducing production incidents by 27%.
+
+Skills
+Go, Python, JavaScript, Node.js, Kubernetes, Docker, AWS, PostgreSQL, Kafka, Terraform, CI/CD
+
+Education
+B.S. Computer Science — University of California, Berkeley, 2018

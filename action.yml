@@ -1,0 +1,70 @@
+name: 'ATS Resume Score Gate'
+description: 'Score a resume/CV file for ATS compatibility and fail or warn a PR when it falls below a threshold.'
+author: 'hugounoclaw'
+branding:
+  icon: 'check-circle'
+  color: 'green'
+
+inputs:
+  resume:
+    description: 'Path to the plain-text resume/CV file to score (export PDF/DOCX to .txt first).'
+    required: true
+  job-description:
+    description: 'Optional path to a plain-text job description. Unlocks keyword-match scoring.'
+    required: false
+    default: ''
+  threshold:
+    description: 'Minimum acceptable ATS score (0-100).'
+    required: false
+    default: '70'
+  fail-below:
+    description: 'If "true", fail the job when the score is below the threshold; if "false", only emit a warning.'
+    required: false
+    default: 'true'
+
+outputs:
+  score:
+    description: 'The total ATS score (0-100).'
+    value: ${{ steps.ats.outputs.score }}
+  passed:
+    description: '"true" if score >= threshold, else "false".'
+    value: ${{ steps.ats.outputs.passed }}
+
+runs:
+  using: 'composite'
+  steps:
+    - id: ats
+      shell: bash
+      env:
+        ATS_RESUME: ${{ inputs.resume }}
+        ATS_JD: ${{ inputs.job-description }}
+        ATS_THRESHOLD: ${{ inputs.threshold }}
+        ATS_FAIL_BELOW: ${{ inputs.fail-below }}
+        ATS_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        if [ ! -f "$ATS_RESUME" ]; then
+          echo "::error title=ATS score::resume file not found: $ATS_RESUME"
+          exit 1
+        fi
+        # The CLI is dependency-free; run it in --json mode and parse with node.
+        if [ -n "$ATS_JD" ]; then
+          JSON="$(node "$ATS_ACTION_PATH/bin/ats-check.js" "$ATS_RESUME" "$ATS_JD" --json)"
+        else
+          JSON="$(node "$ATS_ACTION_PATH/bin/ats-check.js" "$ATS_RESUME" --json)"
+        fi
+        SCORE="$(printf '%s' "$JSON" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).total))')"
+        echo "score=$SCORE" >> "$GITHUB_OUTPUT"
+        echo "ATS compatibility score: $SCORE / 100 (threshold $ATS_THRESHOLD)"
+        if [ "$SCORE" -ge "$ATS_THRESHOLD" ]; then
+          echo "passed=true" >> "$GITHUB_OUTPUT"
+          echo "::notice title=ATS score::$SCORE/100 — meets threshold of $ATS_THRESHOLD."
+        else
+          echo "passed=false" >> "$GITHUB_OUTPUT"
+          if [ "$ATS_FAIL_BELOW" = "true" ]; then
+            echo "::error title=ATS score::$SCORE/100 is below the threshold of $ATS_THRESHOLD."
+            exit 1
+          else
+            echo "::warning title=ATS score::$SCORE/100 is below the threshold of $ATS_THRESHOLD."
+          fi
+        fi

@@ -1,0 +1,17 @@
+Senior Backend Engineer
+
+We are looking for a Senior Backend Engineer to design and scale distributed systems.
+
+Responsibilities:
+- Build and operate microservices in Go and Kubernetes on AWS.
+- Design event-driven pipelines using Kafka for high-throughput data processing.
+- Own observability, latency, and reliability for services handling millions of requests.
+- Drive CI/CD and infrastructure-as-code with Terraform.
+- Mentor engineers and lead architecture reviews.
+
+Requirements:
+- Strong experience with Go or Python in production.
+- Deep knowledge of Kubernetes, Docker, and cloud platforms (AWS preferred).
+- Experience with PostgreSQL and distributed messaging (Kafka).
+- Familiarity with GraphQL and Redis is a plus.
+- Track record of improving latency, throughput, and reliability at scale.
